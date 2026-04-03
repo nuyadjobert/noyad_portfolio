@@ -1,0 +1,278 @@
+@if (loading()) {
+  <div class="splash">
+    <div class="spinner"></div>
+    <p>Loading portfolio...</p>
+  </div>
+} @else {
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="greeting">&lt; hello world /&gt;</p>
+
+    <h1 class="name" [editable]="'hero-name'">
+      {{ info()?.full_name ?? '' }}
+    </h1>
+
+    <div class="typewriter-wrap">
+      <span class="iam">I'm a </span>
+      <span class="typed-text" id="typed-role"></span>
+      <span class="cursor">|</span>
+    </div>
+
+    <p class="location" [editable]="'hero-location'">
+      📍 {{ info()?.address ?? '' }}
+    </p>
+
+    <div class="chips-track-wrap">
+      <div class="chips-track">
+        @for (s of allChips; track s.label) {
+          <span class="chip" [class]="s.cls">
+            <img [src]="s.icon" [alt]="s.label" class="chip-icon" />
+            {{ s.label }}
+          </span>
+        }
+        @for (s of allChips; track s.label + 'b') {
+          <span class="chip" [class]="s.cls">
+            <img [src]="s.icon" [alt]="s.label" class="chip-icon" />
+            {{ s.label }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="scrollTo('contact')">Contact me</button>
+      <button class="btn-outline" (click)="scrollTo('about')">About me</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="avatar-ring">
+      <img
+        class="avatar-photo"
+        src="img.jpg"
+        alt="Jobert Noyad"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+      />
+      <div class="avatar-initials" style="display:none">JN</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+
+    <div class="about-text">
+      <p [editable]="'about-p1'">
+        I'm {{ info()?.full_name ?? '' }}, a passionate IT student currently pursuing a Bachelor of Science in Information Technology at Aces Tagum College. I love building mobile and web applications using Flutter and Laravel.
+      </p>
+      <p [editable]="'about-p2'">
+        Outside of tech, I bring the same dedication and work ethic from my service industry experience to everything I do.
+      </p>
+    </div>
+
+    <div class="about-meta">
+      <div class="meta-item">
+        <span class="meta-label">🎂 Birthday</span>
+        <span [editable]="'meta-bday'">{{ info()?.date_of_birth ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">⚧ Gender</span>
+        <span [editable]="'meta-gender'">{{ info()?.gender ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">🌏 Nationality</span>
+        <span [editable]="'meta-nationality'">{{ info()?.nationality ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">🙏 Religion</span>
+        <span [editable]="'meta-religion'">{{ info()?.religion ?? '' }}</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════════ -->
+<section class="section" id="education">
+  <div class="section-label">Education</div>
+  <div class="timeline">
+
+    <!-- College -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">College</span>
+        <h3 [editable]="'edu-col-school'">{{ college()?.school ?? '' }}</h3>
+        <p class="course" [editable]="'edu-col-degree'">{{ college()?.degree ?? '' }}</p>
+        <p class="years"  [editable]="'edu-col-years'">{{ (college()?.year_start ?? '') + ' – ' + (college()?.year_end ?? '') }}</p>
+        <p class="desc"   [editable]="'edu-col-desc'">{{ college()?.description ?? '' }}</p>
+        <div class="chip-row">
+          @for (s of college()?.skills_gained; track s) {
+            <span class="chip chip--code">{{ s }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Senior High -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">Senior High School</span>
+        <h3 [editable]="'edu-shs-school'">{{ seniHigh()?.school ?? '' }}</h3>
+        <p class="course" [editable]="'edu-shs-strand'">{{ seniHigh()?.strand ?? '' }}</p>
+        <p class="years"  [editable]="'edu-shs-years'">{{ (seniHigh()?.year_start ?? '') + ' – ' + (seniHigh()?.year_end ?? '') }}</p>
+        <p class="desc"   [editable]="'edu-shs-desc'">{{ seniHigh()?.description ?? '' }}</p>
+        <div class="chip-row">
+          @for (s of seniHigh()?.skills_gained; track s) {
+            <span class="chip chip--code">{{ s }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Elementary -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">Elementary</span>
+        <h3 [editable]="'edu-elem-school'">{{ elemntry()?.school ?? '' }}</h3>
+        <p class="years" [editable]="'edu-elem-years'">{{ (elemntry()?.year_start ?? '') + ' – ' + (elemntry()?.year_end ?? '') }}</p>
+        <p class="desc"  [editable]="'edu-elem-desc'">{{ elemntry()?.description ?? '' }}</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WORK EXPERIENCE
+════════════════════════════════════════════ -->
+<section class="section" id="work">
+  <div class="section-label">Work Experience</div>
+  <div class="work-grid">
+
+    @for (job of [gaisano(), chowking(), burger()]; track job?.company; let i = $index) {
+      <div class="card job-card">
+        <div class="job-header">
+          <div>
+            <h3      [editable]="'work-'+i+'-co'">{{ job?.company ?? '' }}</h3>
+            <p class="position" [editable]="'work-'+i+'-pos'">{{ job?.position ?? '' }}</p>
+          </div>
+          <span class="period-badge" [editable]="'work-'+i+'-yr'">
+            {{ (job?.year_start ?? '') + '–' + (job?.year_end ?? '') }}
+          </span>
+        </div>
+        <p class="desc" [editable]="'work-'+i+'-desc'">{{ job?.description ?? '' }}</p>
+        <ul class="resp-list">
+          @for (r of (job?.responsibilities ?? []).slice(0,3); track r; let j = $index) {
+            <li [editable]="'work-'+i+'-r'+j">{{ r }}</li>
+          }
+        </ul>
+        <div class="chip-row">
+          @for (s of job?.skills_gained; track s) {
+            <span class="chip chip--soft">{{ s }}</span>
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ACHIEVEMENTS
+════════════════════════════════════════════ -->
+<section class="section" id="achievements">
+  <div class="section-label">Achievements</div>
+  <div class="ach-grid">
+
+    <div class="card ach-card">
+      <div class="ach-icon">🏆</div>
+      <div>
+        <p class="ach-title" [editable]="'ach-1-t'">Best Sales Associate 2021</p>
+        <p class="ach-org"   [editable]="'ach-1-o'">Gaisano Mall of Davao</p>
+      </div>
+    </div>
+
+    <div class="card ach-card">
+      <div class="ach-icon">⭐</div>
+      <div>
+        <p class="ach-title" [editable]="'ach-2-t'">With Honors Graduate</p>
+        <p class="ach-org"   [editable]="'ach-2-o'">Lunga-og Elementary School</p>
+      </div>
+    </div>
+
+    <div class="card ach-card">
+      <div class="ach-icon">📱</div>
+      <div>
+        <p class="ach-title" [editable]="'ach-3-t'">Mobile Dev Skills</p>
+        <p class="ach-org"   [editable]="'ach-3-o'">Flutter & Dart · Aces Tagum College</p>
+      </div>
+    </div>
+
+    <div class="card ach-card">
+      <div class="ach-icon">👥</div>
+      <div>
+        <p class="ach-title" [editable]="'ach-4-t'">Crew Trainer</p>
+        <p class="ach-org"   [editable]="'ach-4-o'">Chowking Abreeza</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-grid">
+
+    <div class="card contact-card">
+      <span class="contact-icon">📧</span>
+      <div>
+        <p class="contact-label">Email</p>
+        <p class="contact-value" [editable]="'contact-email'">{{ info()?.email ?? '' }}</p>
+      </div>
+    </div>
+
+    <div class="card contact-card">
+      <span class="contact-icon">📞</span>
+      <div>
+        <p class="contact-label">Phone</p>
+        <p class="contact-value" [editable]="'contact-phone'">{{ info()?.phone ?? '' }}</p>
+      </div>
+    </div>
+
+    <div class="card contact-card">
+      <span class="contact-icon">📍</span>
+      <div>
+        <p class="contact-label">Address</p>
+        <p class="contact-value" [editable]="'contact-addr'">{{ info()?.address ?? '' }}</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <p class="footer-name" [editable]="'footer-name'">{{ info()?.full_name ?? '' }}</p>
+  <p class="footer-sub"  [editable]="'footer-sub'">Built with Angular 17 + Laravel · {{ info()?.nationality ?? '' }}</p>
+  <p class="footer-copy">© 2026 · All rights reserved</p>
+</footer>
+
+}

@@ -1,0 +1,17 @@
+<p>hobbies works!</p>
+<div class="page">
+  <h2 class="section-title">Hobbies</h2>
+  <p class="section-sub">What I enjoy outside of work</p>
+
+  @if (loading()) {
+    <p class="loading">Loading hobbies...</p>
+  } @else {
+    <div class="grid-2">
+      @for (hobby of hobbies(); track hobby) {
+        <div class="card hobby-card">
+          <p>{{ hobby }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div class="page">
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Technologies I work with</p>
+
+  @if (loading()) {
+    <p class="loading">Loading skills...</p>
+  } @else {
+    <div class="grid-3">
+      @for (skill of skills(); track skill) {
+        <div class="card skill-card">
+          <span class="tag">{{ skill }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

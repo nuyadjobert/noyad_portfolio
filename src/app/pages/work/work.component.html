@@ -1,0 +1,31 @@
+<section class="section" id="work">
+  <div class="section-label">Work Experience</div>
+  <div class="work-grid">
+
+    @for (job of jobs; track job?.company; let i = $index) {
+      <div class="card job-card">
+        <div class="job-header">
+          <div>
+            <h3 [editable]="'work-'+i+'-co'">{{ job?.company ?? '' }}</h3>
+            <p class="position" [editable]="'work-'+i+'-pos'">{{ job?.position ?? '' }}</p>
+          </div>
+          <span class="period-badge" [editable]="'work-'+i+'-yr'">
+            {{ (job?.year_start ?? '') + '–' + (job?.year_end ?? '') }}
+          </span>
+        </div>
+        <p class="desc" [editable]="'work-'+i+'-desc'">{{ job?.description ?? '' }}</p>
+        <ul class="resp-list">
+          @for (r of (job?.responsibilities ?? []).slice(0,3); track r; let j = $index) {
+            <li [editable]="'work-'+i+'-r'+j">{{ r }}</li>
+          }
+        </ul>
+        <div class="chip-row">
+          @for (s of job?.skills_gained; track s) {
+            <span class="chip chip--soft">{{ s }}</span>
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+</section>

@@ -1,0 +1,34 @@
+<section class="section" id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+
+    <div class="about-text">
+      <p [editable]="'about-p1'">
+        I'm {{ info?.full_name ?? '' }}, a passionate IT student currently pursuing a Bachelor of Science in Information Technology at Aces Tagum College. I love building mobile and web applications using Flutter and Laravel.
+      </p>
+      <p [editable]="'about-p2'">
+        Outside of tech, I bring the same dedication and work ethic from my service industry experience to everything I do.
+      </p>
+    </div>
+
+    <div class="about-meta">
+      <div class="meta-item">
+        <span class="meta-label">🎂 Birthday</span>
+        <span [editable]="'meta-bday'">{{ info?.date_of_birth ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">⚧ Gender</span>
+        <span [editable]="'meta-gender'">{{ info?.gender ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">🌏 Nationality</span>
+        <span [editable]="'meta-nationality'">{{ info?.nationality ?? '' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">🙏 Religion</span>
+        <span [editable]="'meta-religion'">{{ info?.religion ?? '' }}</span>
+      </div>
+    </div>
+
+  </div>
+</section>

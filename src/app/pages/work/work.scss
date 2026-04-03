@@ -1,0 +1,5 @@
+.job-card  { display: flex; flex-direction: column; gap: 0.4rem; }
+.company   { font-size: 1.15rem; font-weight: 600; color: var(--text); }
+.position  { color: var(--accent2); font-size: 0.9rem; }
+.period    { color: var(--muted); font-size: 0.8rem; }
+.desc      { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-top: 0.5rem; }

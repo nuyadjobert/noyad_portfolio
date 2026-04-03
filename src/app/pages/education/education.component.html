@@ -1,0 +1,48 @@
+<section class="section" id="education">
+  <div class="section-label">Education</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">College</span>
+        <h3 [editable]="'edu-col-school'">{{ college?.school ?? '' }}</h3>
+        <p class="course" [editable]="'edu-col-degree'">{{ college?.degree ?? '' }}</p>
+        <p class="years"  [editable]="'edu-col-years'">{{ (college?.year_start ?? '') + ' – ' + (college?.year_end ?? '') }}</p>
+        <p class="desc"   [editable]="'edu-col-desc'">{{ college?.description ?? '' }}</p>
+        <div class="chip-row">
+          @for (s of college?.skills_gained; track s) {
+            <span class="chip chip--code">{{ s }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">Senior High School</span>
+        <h3 [editable]="'edu-shs-school'">{{ seniHigh?.school ?? '' }}</h3>
+        <p class="course" [editable]="'edu-shs-strand'">{{ seniHigh?.strand ?? '' }}</p>
+        <p class="years"  [editable]="'edu-shs-years'">{{ (seniHigh?.year_start ?? '') + ' – ' + (seniHigh?.year_end ?? '') }}</p>
+        <p class="desc"   [editable]="'edu-shs-desc'">{{ seniHigh?.description ?? '' }}</p>
+        <div class="chip-row">
+          @for (s of seniHigh?.skills_gained; track s) {
+            <span class="chip chip--code">{{ s }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body card">
+        <span class="level-tag">Elementary</span>
+        <h3 [editable]="'edu-elem-school'">{{ elemntry?.school ?? '' }}</h3>
+        <p class="years" [editable]="'edu-elem-years'">{{ (elemntry?.year_start ?? '') + ' – ' + (elemntry?.year_end ?? '') }}</p>
+        <p class="desc"  [editable]="'edu-elem-desc'">{{ elemntry?.description ?? '' }}</p>
+      </div>
+    </div>
+
+  </div>
+</section>

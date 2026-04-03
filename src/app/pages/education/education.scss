@@ -1,0 +1,16 @@
+.timeline       { display: flex; flex-direction: column; gap: 1.25rem; }
+.timeline-card  { position: relative; padding-left: 2rem; }
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+.level-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase;
+             letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
+h3         { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.course    { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+.years     { font-size: 0.8rem; color: var(--muted); }

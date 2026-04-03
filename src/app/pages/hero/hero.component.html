@@ -1,0 +1,53 @@
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="greeting">&lt; hello world /&gt;</p>
+
+    <h1 class="name" [editable]="'hero-name'">
+      {{ info?.full_name ?? '' }}
+    </h1>
+
+    <div class="typewriter-wrap">
+      <span class="iam">I'm a </span>
+      <span class="typed-text" id="typed-role"></span>
+      <span class="cursor">|</span>
+    </div>
+
+    <p class="location" [editable]="'hero-location'">
+      📍 {{ info?.address ?? '' }}
+    </p>
+
+    <div class="chips-track-wrap">
+      <div class="chips-track">
+        @for (s of allChips; track s.label) {
+          <span class="chip" [class]="s.cls">
+            <img [src]="s.icon" [alt]="s.label" class="chip-icon" />
+            {{ s.label }}
+          </span>
+        }
+        @for (s of allChips; track s.label + 'b') {
+          <span class="chip" [class]="s.cls">
+            <img [src]="s.icon" [alt]="s.label" class="chip-icon" />
+            {{ s.label }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="scrollTo('contact')">Contact me</button>
+      <button class="btn-outline" (click)="scrollTo('about')">About me</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="avatar-ring">
+      <img
+        class="avatar-photo"
+        src="img.jpg"
+        alt="Jobert Noyad"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+      />
+      <div class="avatar-initials" style="display:none">JN</div>
+    </div>
+  </div>
+</section>
